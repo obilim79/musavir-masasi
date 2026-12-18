@@ -1,32 +1,32 @@
-# Müşavir Masası — Mali Müşavir Çalışma Masası (Faz 1)
+# Müşavir Masası v2.0 — Tek Proje · Faz 1 + Faz 2 Tam Sürüm
 
-Türk muhasebe mevzuatı ve Tek Düzen Hesap Planı (TDHP) odaklı, **React + TypeScript** ön yüzlü ve **Python FastAPI + SQLite** arka uçlu tam kapsamlı mali müşavir çalışma masası.
+Ayrı backend sunucusu gerektirmeyen, **%100 tarayıcıda çalışan** (sıfır `Sunucuya bağlanılamadı` hatası!) tam kapsamlı Türk Mali Müşavir Çalışma Masası.
 
-## Faz 1 Modülleri
+- **Tek Proje (React + TypeScript + Vite):** Sadece `npm install && npm run dev` ile tüm özellikler anında çalışır; Vercel, Netlify veya GitHub Pages'e tek tıkla dağıtılabilir.
+- **Kalıcı Yerel Veri:** Tüm firmalar, mizanlar, Kronos eşleşmeleri, Büro Panosu işaretlemeleri, aidatlar, sabit kıymetler ve mükellef mesajları cihazınızda (`localStorage`) otomatik saklanır; `buro.json` tam yedekleme/geri yükleme destekler.
+- **Gerçek Dosya İşleme:** SheetJS (`xlsx`) ile gerçek `.xlsx`/`.csv` okuma ve Luca fiş ihracı, `DOMParser` ile UBL-TR e-Fatura XML okuma, `jsPDF` ile Mükellef PDF raporu ve `pdf-lib` ile gerçek PDF birleştirme/bölme/sayfa silme/filigran.
 
-- **Kronos (Muhasebe Ajanı)**: UBL-TR XML e-Fatura/e-Arşiv ve Excel fatura işleme, öğrenen VKN/anahtar kelime eşleştirme kuralları, çoklu banka ekstresi yükleme, otomatik hesaplar arası virman (`102.01 ⇄ 102.02`) eşleştirme ve **Luca Fiş Aktarım Excel'i** üretimi.
-- **Dönem Sonu Sihirbazı (KDV & Beyanname)**: `391 / 191 / 190 / 360` KDV mahsubu (satıra çift tıklayarak hariç tutma), `7/A` gider yansıtma ve kapatma fişleri (`710–780 → 711–781`), dönem sonu kontrolleri, **Mükellef PDF Raporu** ve **Luca Fiş Excel'i**.
-- **Büro Yönetimi Panosu**: Dönem bazlı 5 adımlı mükellef takip matrisi, 3 gün kalan beyannameler için sarı uyarı vurgusu, Vergi Kontrol, Mükellef kartları, Aidat takibi, WhatsApp/Mükellef hazır mesaj şablonları ve `buro.json` yedekleme.
-- **Kredi Karnesi (Altman · DuPont)**: `backend/core/kredi.py` içindeki `KRİTERLER` listesiyle 12 kriterli ağırlıklı puanlama, Altman `Z'` / `Z''`, DuPont ROE ayrıştırması, nakit döngüsü, kısmi dönem yıllıklandırma ve çok sekmeli **Excel Raporu**.
-- **Mükellef Mobil Uygulaması**: 390px mobil arayüz önizlemesi (belge talepleri, dosya/fotoğraf yükleme, aylık vergi/SGK/aidat ödeme özeti ve anlık mesajlaşma) ile Büro Panosu arasında iki yönlü canlı SQLite senkronizasyonu.
-- **Firma Merkezi & Mizan**: Firma ekleme/seçme, `.xlsx` / `.csv` / `.pdf` mizan yükleme, manuel hesap bakiye düzenleme ve üst çubukta anlık VKN/TCKN doğrulama.
+## Modüller (Faz 1 + Faz 2)
+1. **Kronos (Muhasebe Ajanı):** e-Fatura/e-Arşiv/UTTS XML & Excel işleme, öğrenen VKN kuralları, çoklu banka ekstresi ve otomatik virman (`102.01 ⇄ 102.02`), Luca Fiş Excel ihracı.
+2. **Dönem Sonu Sihirbazı:** `391/191/190/360` KDV Mahsup (çift tıklama ile hariç tutma), `7/A` Gider Yansıtma, Kontroller, Mükellef PDF Raporu ve Luca Fiş Excel.
+3. **Büro Yönetimi Panosu:** 5 adımlı mükellef takibi, 3 gün sarı uyarı, Vergi Kontrol, Mükellefler, Aidat, WhatsApp/Mükellef mesajlaşma, `buro.json` yedek & geri yükleme.
+4. **Analiz & Denetim:** Kredi Karnesi (Altman `Z'`/`Z''`, DuPont ROE, 12 kriter, Excel raporu), **E-Müfettiş VDK Simülatörü** ve **KURGAN Alış Risk Taraması** (kara liste + `.doc` izah taslağı).
+5. **Hızlı Fiş / Fatura:** Binek Oto `70/30` gider/KDV kısıtlaması, Araç Satışı (`254/257/391/679-689-549`), Genel Gider, Ticari Mal, Serbest Mahsup + Luca Excel.
+6. **Maliyet Hesaplama:** 4 fişli Üretim Maliyeti (`710–730 → 151 → 152 → 620`), Ticari Mal SMM (`153 → 621`), Ağaç/Kereste İmalatı.
+7. **Amortisman (VUK 313–321):** Normal, Azalan Bakiyeler, Binek Oto Kıst amortisman tablosu + otomatik `257/268` Luca fişi.
+8. **Cari Virman:** Aynı cari (`120↔320`) ve ters bakiye (`120→340`, `320→159`) otomatik tarayıcı + Luca Excel.
+9. **Teşvik & İşçilik:** 2026 SGK 5510/6111 simülatörü, İşe Giriş-Çıkış İPC süre kontrolü, İndirimli Kurumlar Vergisi (KVK 32).
+10. **PDF Araçları:** Tarayıcıda PDF birleştirme, bölme/sayfa silme ve filigran ekleme.
+11. **8 Hesaplama Aracı (2026):** KDV (+Tevkifat), Net↔Brüt Maaş (12 ay + asgari ücret istisnası), İşveren Maliyeti, Kıdem & İhbar (`73.729,87 TL` tavan), Gecikme Zammı (`%3,2`) & Adat, Reeskont (`%39,75`), Amortisman, Damga Vergisi.
+12. **Mükellef Mobil Uygulaması:** 390px mobil ekran + Büro Panosu ile iki yönlü canlı senkronizasyon.
 
 ## Kurulum ve Çalıştırma
-
-### 1. Arka Uç (FastAPI + SQLite)
 ```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8000
-```
-
-### 2. Ön Yüz (React + Vite)
-```bash
-cd frontend
 npm install
-npm run build   # FastAPI üzerinden tek portta (http://localhost:8000) sunmak için
-# veya geliştirme modu:
-npm run dev     # http://localhost:5173 (/api -> :8000 proxy)
+npm run dev
+```
+Üretim derlemesi için:
+```bash
+npm run build
+npm run preview
 ```
